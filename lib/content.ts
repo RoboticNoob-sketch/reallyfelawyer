@@ -78,7 +78,7 @@ interface StateData {
   damages_cap: string;
   deadline_summary: string;
   notes_extra: string[];
-  cities: { id: number; name: string; slug: string }[];
+  cities: { id: number; name: string; slug: string; highways?: string }[];
 }
 
 interface AreasWeServeData {

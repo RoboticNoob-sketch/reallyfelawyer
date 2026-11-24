@@ -127,6 +127,22 @@ const faqBlocks = home.blocks.slice(89, 92);
 const finalCtaHeading = home.blocks.slice(92, 94);
 const finalCtaButtons = onlyButtons(home.blocks.slice(94, 96));
 
+// 96-97   eyebrow + h2                  -> "what to do" heading
+// 98-106  3x (number, h3, text)         -> numbered guidance cards
+// 107     disclaimer text
+const whatToDoHeader = home.blocks.slice(96, 98);
+const whatToDoSteps = [98, 101, 104]
+  .map((i) => {
+    const number = home.blocks[i];
+    const title = home.blocks[i + 1];
+    const text = home.blocks[i + 2];
+    if (number?.type !== "heading" || title?.type !== "heading" || text?.type !== "text")
+      return null;
+    return { number: number.text, title: title.text, text: text.text };
+  })
+  .filter((s): s is NonNullable<typeof s> => s !== null);
+const whatToDoDisclaimer = home.blocks[107];
+
 function onlyButtons(blocks: Block[]) {
   return blocks.filter((b): b is Extract<Block, { type: "button" }> => b.type === "button");
 }
@@ -191,6 +207,23 @@ export default function HomePage() {
       <StatBar />
 
       <div className="mx-auto max-w-content space-y-16 px-6 py-14 sm:space-y-20 sm:py-20 lg:space-y-24">
+        {/* What to do after an accident */}
+        <section>
+          <SectionHeading blocks={whatToDoHeader} />
+          <div className="mt-8 grid gap-x-10 gap-y-8 sm:mt-10 md:grid-cols-3">
+            {whatToDoSteps.map((step, i) => (
+              <RevealOnScroll key={i} delayMs={i * 120}>
+                <span className="text-3xl font-bold text-gold/50">{step.number}</span>
+                <h3 className="mt-2 text-lg font-bold text-white">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{step.text}</p>
+              </RevealOnScroll>
+            ))}
+          </div>
+          {whatToDoDisclaimer?.type === "text" && (
+            <p className="mt-8 text-center text-xs text-muted">{whatToDoDisclaimer.text}</p>
+          )}
+        </section>
+
         {/* Practice areas */}
         <section>
           <SectionHeading blocks={practiceHeader} />

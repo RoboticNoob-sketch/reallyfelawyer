@@ -1,10 +1,12 @@
-import { Phone } from "lucide-react";
+import { Phone, MessageSquareText, FileText } from "lucide-react";
 import { siteConfig } from "@/lib/content";
 
-// Persistent tap-to-call + case-review bar for mobile — injury law leads
-// convert heavily on mobile one-tap-call, and without this the only CTAs
-// are in the hero, which scrolls out of view immediately. No client
-// interactivity needed, so this stays a plain server component.
+// Persistent tap-to-call + text + case-review bar for mobile — injury law leads
+// convert heavily on mobile one-tap actions, and without this the only CTAs
+// are in the hero, which scrolls out of view immediately. `sms:` is a real,
+// native action (opens the phone's own messaging app) rather than a live-chat
+// widget this site doesn't have. No client interactivity needed, so this
+// stays a plain server component.
 export default function MobileCtaBar() {
   return (
     <div
@@ -13,16 +15,24 @@ export default function MobileCtaBar() {
     >
       <a
         href={siteConfig.phone_tel_link}
-        className="flex flex-1 items-center justify-center gap-2 border-r border-hairline py-3.5 text-sm font-bold text-white"
+        className="flex flex-1 flex-col items-center justify-center gap-1 border-r border-hairline py-3 text-xs font-bold text-white"
       >
         <Phone className="h-4 w-4" strokeWidth={2} />
-        Call Now
+        Call
+      </a>
+      <a
+        href={`sms:${siteConfig.phone_tel_link.replace("tel:", "")}`}
+        className="flex flex-1 flex-col items-center justify-center gap-1 border-r border-hairline py-3 text-xs font-bold text-white"
+      >
+        <MessageSquareText className="h-4 w-4" strokeWidth={2} />
+        Text Us
       </a>
       <a
         href="/contact"
-        className="flex flex-1 items-center justify-center bg-gold-gradient py-3.5 text-sm font-bold text-canvas"
+        className="flex flex-1 flex-col items-center justify-center gap-1 bg-gold-gradient py-3 text-xs font-bold text-canvas"
       >
-        Free Case Review
+        <FileText className="h-4 w-4" strokeWidth={2} />
+        Free Review
       </a>
     </div>
   );

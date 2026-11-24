@@ -13,14 +13,17 @@ export default function Footer() {
               <span className="relative h-36 w-36 overflow-hidden rounded-full border border-gold/30 bg-canvas">
                 <Image
                   src="https://reallyfelawyer.online/wp-content/uploads/2026/07/RealLyfeLawyer_HeadLogo_Bk-2.png"
-                  alt="RealLyfe Lawyer"
+                  alt="Larry F. Taylor, Jr., the RealLyfe Lawyer"
                   fill
                   sizes="144px"
                   className="object-contain"
                 />
               </span>
-              <span className="text-lg font-bold text-white">
-                RealLyfe<span className="text-primary"> Lawyer</span>
+              <span className="flex flex-col">
+                <span className="text-lg font-bold text-white">Larry F. Taylor, Jr.</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+                  The RealLyfe Lawyer
+                </span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted">

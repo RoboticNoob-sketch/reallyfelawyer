@@ -1,7 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import BlockRenderer from "@/components/BlockRenderer";
-import { practiceAreaCategories, getPracticeAreaChild, metaDescription } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import {
+  practiceAreaCategories,
+  getPracticeAreaCategory,
+  getPracticeAreaChild,
+  metaDescription,
+} from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return practiceAreaCategories.flatMap((category) =>
@@ -20,7 +28,11 @@ export async function generateMetadata({
   const { category, slug } = await params;
   const child = getPracticeAreaChild(category, slug);
   return child
-    ? { title: child.title, description: metaDescription(child.blocks) }
+    ? pageMetadata({
+        title: child.title,
+        description: metaDescription(child.blocks),
+        path: `/practice-areas/${category}/${slug}`,
+      })
     : { title: "Not found" };
 }
 
@@ -32,9 +44,20 @@ export default async function PracticeAreaChildPage({
   const { category, slug } = await params;
   const child = getPracticeAreaChild(category, slug);
   if (!child) notFound();
+  const categoryNode = getPracticeAreaCategory(category);
 
   return (
     <div className="mx-auto max-w-content px-6 py-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Practice Areas", path: "/practice-areas" },
+          ...(categoryNode
+            ? [{ name: categoryNode.title, path: `/practice-areas/${category}` }]
+            : []),
+          { name: child.title, path: `/practice-areas/${category}/${slug}` },
+        ])}
+      />
       <BlockRenderer blocks={child.blocks} />
     </div>
   );

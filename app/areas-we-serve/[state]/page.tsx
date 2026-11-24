@@ -5,8 +5,11 @@ import { CheckCircle2, Clock, FileText, Scale, MapPin } from "lucide-react";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import StatBar from "@/components/StatBar";
 import AreaCtaCard from "@/components/AreaCtaCard";
+import JsonLd from "@/components/JsonLd";
 import { PRACTICE_AREA_ICONS } from "@/components/PracticeAreaIcon";
 import { areasWeServe, getState } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return areasWeServe.states.map((s) => ({ state: s.slug }));
@@ -20,10 +23,11 @@ export async function generateMetadata({
   const { state: stateSlug } = await params;
   const state = getState(stateSlug);
   return state
-    ? {
+    ? pageMetadata({
         title: `${state.name} Birth Injury, Malpractice & Injury Lawyer`,
         description: `Attorney Larry F. Taylor, Jr. represents ${state.name} families in birth injury, medical malpractice, mass torts, and accident cases. Free, confidential case review — no fee unless we win.`,
-      }
+        path: `/areas-we-serve/${stateSlug}`,
+      })
     : { title: "Not found" };
 }
 
@@ -54,6 +58,13 @@ export default async function StatePage({
 
   return (
     <div>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Areas We Serve", path: "/areas-we-serve" },
+          { name: state.name, path: `/areas-we-serve/${stateSlug}` },
+        ])}
+      />
       <section className="border-b border-hairline bg-gradient-to-b from-surface to-canvas">
         <div className="mx-auto max-w-content px-6 py-16">
           <RevealOnScroll className="max-w-2xl">
@@ -62,8 +73,8 @@ export default async function StatePage({
               {state.name} Birth Injury, Malpractice &amp; Injury Lawyer
             </h1>
             <p className="mt-4 text-body">
-              Attorney Larry F. Taylor, Jr. — the RealLyfe Lawyer, as seen on Cochran Law
-              Firm, Texas — represents {state.name} families in birth injury, medical
+              Attorney Larry F. Taylor, Jr. — the RealLyfe Lawyer — represents{" "}
+              {state.name} families in birth injury, medical
               malpractice, mass torts, traumatic brain injury, and car and truck wreck
               cases. Larry is based in Texas and licensed across Texas, Oklahoma, New
               Mexico, and Arizona, and partners with trusted co-counsel and associates
@@ -150,6 +161,30 @@ export default async function StatePage({
             ))}
           </div>
         </section>
+
+        {state.cities.some((c) => c.highways) && (
+          <section>
+            <p className="eyebrow mb-2">Local Knowledge</p>
+            <h2 className="text-2xl font-bold text-white">
+              Where {state.name} crashes happen most
+            </h2>
+            <p className="mt-2 max-w-2xl text-body">
+              Commercial trucking, rush-hour congestion and complex interchanges make a
+              handful of routes in each {state.name} city more likely to see serious
+              crashes.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {state.cities
+                .filter((c) => c.highways)
+                .map((city) => (
+                  <div key={city.slug} className="rounded-2xl border border-hairline bg-surface p-5">
+                    <h3 className="font-bold text-white">{city.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-body">{city.highways}</p>
+                  </div>
+                ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <h2 className="text-2xl font-bold text-white">Related practice areas</h2>

@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import BlockRenderer from "@/components/BlockRenderer";
+import JsonLd from "@/components/JsonLd";
 import { topLevelPages, getTopLevelPage, metaDescription } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 
 // Static routes (/about, /contact, /blog, etc.) always take priority over this
 // dynamic segment in the Next.js App Router, so this only ever matches the
@@ -26,7 +29,11 @@ export async function generateMetadata({
   const { legalSlug } = await params;
   const page = getTopLevelPage(legalSlug);
   return page
-    ? { title: page.title, description: metaDescription(page.blocks) }
+    ? pageMetadata({
+        title: page.title,
+        description: metaDescription(page.blocks),
+        path: `/${legalSlug}`,
+      })
     : { title: "Not found" };
 }
 
@@ -42,6 +49,12 @@ export default async function LegalPage({
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: page.title, path: `/${legalSlug}` },
+        ])}
+      />
       <BlockRenderer blocks={page.blocks} />
     </div>
   );

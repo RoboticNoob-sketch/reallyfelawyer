@@ -1,7 +1,7 @@
 {"id":11,"title":"Home","slug":"home","parent":0,"blocks":[
 {"type":"heading","tag":"span","text":"Birth Injury · Malpractice · Mass Torts · Accidents"},
-{"type":"heading","tag":"h1","text":"RealLyfe Lawyer — Birth Injury, Malpractice, Mass Torts & Accident Attorney"},
-{"type":"text","text":"The RealLyfe Lawyer is trial attorney Larry F. Taylor, Jr. — as seen on Cochran Law Firm, Texas — representing families in birth injury, medical malpractice, mass torts, traumatic brain injury and catastrophic car and truck wrecks. Based in Texas and licensed in Texas, Oklahoma, New Mexico & Arizona, with trusted co-counsel reaching nationwide. Free, confidential case review — you pay nothing unless we win."},
+{"type":"heading","tag":"h1","text":"Larry F. Taylor, Jr. — Birth Injury, Malpractice, Mass Torts & Accident Attorney"},
+{"type":"text","text":"Larry F. Taylor, Jr. — known online as the RealLyfe Lawyer — is a trial attorney representing families in birth injury, medical malpractice, mass torts, traumatic brain injury and catastrophic car and truck wrecks. Based in Texas and licensed in Texas, Oklahoma, New Mexico & Arizona, with trusted co-counsel reaching nationwide. Free, confidential case review — you pay nothing unless we win."},
 {"type":"button","text":"Get My Free Case Review","link":"/contact/"},
 {"type":"button","text":"Call +1 (866) LT FOR ME","link":"tel:+18665836763"},
 {"type":"image","url":"https://reallyfelawyer.online/wp-content/uploads/2026/07/RealLyfeLawyer_HeadLogo_Bk-2.png","alt":"Larry F. Taylor, Jr., the RealLyfe Lawyer"},
@@ -21,10 +21,10 @@
 {"type":"heading","tag":"h3","text":"Truck Accidents"},{"type":"text","text":"FMCSA violations, black-box data and multiple defendants in commercial wrecks."},{"type":"text","text":"Learn more →"},
 {"type":"heading","tag":"h3","text":"Wrongful Death"},{"type":"text","text":"Pursuing accountability and compensation for families who've lost a loved one to negligence."},{"type":"text","text":"Learn more →"},
 {"type":"heading","tag":"h3","text":"View all practice areas →"},{"type":"text","text":"Full list & case types"},
-{"type":"image","url":"https://reallyfelawyer.online/wp-content/uploads/2026/07/c9d3289f-60ed-4ccf-837b-100e912d9332.jpg","alt":""},
+{"type":"image","url":"https://reallyfelawyer.online/wp-content/uploads/2026/07/c9d3289f-60ed-4ccf-837b-100e912d9332.jpg","alt":"Larry F. Taylor, Jr., attorney and founder of RealLyfe Lawyer"},
 {"type":"heading","tag":"span","text":"Meet your attorney"},
 {"type":"heading","tag":"h2","text":"Larry F. Taylor, Jr. — The RealLyfe Lawyer"},
-{"type":"text","text":"Known as the RealLyfe Lawyer — and as seen on Cochran Law Firm, Texas — Larry has spent nearly two decades taking on hospitals, corporations and insurance companies for families whose lives were changed by someone else's negligence. He personally reviews every case, so you work directly with the attorney, not a nameless intake team."},
+{"type":"text","text":"Known as the RealLyfe Lawyer, Larry has spent nearly two decades taking on hospitals, corporations and insurance companies for families whose lives were changed by someone else's negligence. He personally reviews every case, so you work directly with the attorney, not a nameless intake team."},
 {"type":"button","text":"Learn more about Larry →","link":"/about/larry-f-taylor/"},
 {"type":"heading","tag":"span","text":"Why families choose us"},
 {"type":"heading","tag":"h2","text":"Empathy, fortitude and trial-ready."},
@@ -50,7 +50,6 @@
 {"type":"reel-marquee","items":[
   {"platform":"TikTok","caption":"What many parents took for granted years ago could be a serious legal issue today — a real case, explained","url":"https://www.tiktok.com/@reallyfelawyer/video/7658064317849275661"},
   {"platform":"TikTok","caption":"As a father of three, here's what every expecting parent should know about your rights","url":"https://www.tiktok.com/@reallyfelawyer/video/7658061100876877070"},
-  {"platform":"Instagram","caption":"When they hit you, we hit back — car accident representation across TX, OK & NM","url":"https://www.instagram.com/cochranfirmtx/reel/DapwoEhk6TA/"},
   {"platform":"Instagram","caption":"Taylor Made Conversations: Gen Z debates Attorney Larry","url":"https://www.instagram.com/taylormadelawofficial/reel/Da05XhjFRE8/"},
   {"platform":"YouTube","caption":"The moment your attorney learns the \"6-7\" trend","url":"https://www.youtube.com/shorts/Yq_s4R7M-Vk"}
 ]},
@@ -71,6 +70,7 @@
 {"type":"heading","tag":"span","text":"FAQ"},
 {"type":"heading","tag":"h2","text":"Frequently asked questions"},
 {"type":"faq","items":[
+  {"q":"Who is the RealLyfe Lawyer?","a":"The RealLyfe Lawyer is Larry F. Taylor, Jr., a trial attorney based in Texas and licensed in Texas, Oklahoma, New Mexico and Arizona. He represents families in birth injury, medical malpractice, mass torts, traumatic brain injury and accident cases, and shares legal education content online as @RealLyfeLawyer."},
   {"q":"How much does it cost to hire the RealLyfe Lawyer?","a":"Nothing up front. We work on contingency — you pay no attorney fee unless we win or settle your case."},
   {"q":"Do you only handle birth injury cases?","a":"No. Birth injury and medical malpractice are our flagship focus, but we also handle mass torts, traumatic brain injury, car wrecks, truck wrecks and wrongful death across TX, OK, NM & AZ."},
   {"q":"How long do I have to file a claim?","a":"It depends on your state and case type — often two years, but sometimes less, with special rules for children. Call as soon as possible so we can review the timeline with you."},
@@ -81,5 +81,11 @@
 {"type":"heading","tag":"h3","text":"Free, confidential. No fee unless we win."},
 {"type":"text","text":"No fee unless we win · Free, confidential case review · Real answers, fast"},
 {"type":"button","text":"Get My Free Case Review","link":"/contact/"},
-{"type":"button","text":"Call +1 (866) LT FOR ME","link":"tel:+18665836763"}
+{"type":"button","text":"Call +1 (866) LT FOR ME","link":"tel:+18665836763"},
+{"type":"heading","tag":"span","text":"Right after an accident"},
+{"type":"heading","tag":"h2","text":"What to do in the first 24 hours"},
+{"type":"heading","tag":"span","text":"01"},{"type":"heading","tag":"h3","text":"Get medical care first"},{"type":"text","text":"See a doctor even if you feel fine. Some injuries — traumatic brain injury, internal injuries, birth complications — don't show symptoms right away, and the exam creates a medical record your case may later need."},
+{"type":"heading","tag":"span","text":"02"},{"type":"heading","tag":"h3","text":"Document everything you can"},{"type":"text","text":"Photos of the scene, your injuries and any property damage. Names and contact information for witnesses. Copies of any police, hospital or incident reports."},
+{"type":"heading","tag":"span","text":"03"},{"type":"heading","tag":"h3","text":"Talk to a lawyer before the insurance company"},{"type":"text","text":"Insurance adjusters are trained to settle fast and for less than a claim is worth. A statement given before you understand your rights can be used against you later — a free case review costs nothing and keeps your options open."},
+{"type":"text","text":"General information only, not legal advice — every situation is different."}
 ]}

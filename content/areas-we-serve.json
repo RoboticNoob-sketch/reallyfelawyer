@@ -13,7 +13,7 @@
   "note": "IMPORTANT: The 4 state pages and 10 city pages are 100% template-driven — same paragraph structure with only {state}/{city} names and the state-specific legal facts swapped in. Build ONE template component for states and ONE for cities, driven by this data, rather than 14 separate hardcoded pages.",
   "city_page_template": {
     "h1": "{City} Injury, Birth Injury & Malpractice Lawyer",
-    "intro": "Attorney Larry F. Taylor, Jr. — the RealLyfe Lawyer, as seen on Cochran Law Firm, Texas — represents {City} families in birth injury, medical malpractice, mass torts, brain injury, and car and truck wreck cases. Larry is based in Texas and licensed across Texas, Oklahoma, New Mexico, and Arizona, and partners with trusted co-counsel and associates nationwide — so no matter where you are, real answers and real advocacy are within reach.",
+    "intro": "Attorney Larry F. Taylor, Jr. — the RealLyfe Lawyer — represents {City} families in birth injury, medical malpractice, mass torts, brain injury, and car and truck wreck cases. Larry is based in Texas and licensed across Texas, Oklahoma, New Mexico, and Arizona, and partners with trusted co-counsel and associates nationwide — so no matter where you are, real answers and real advocacy are within reach.",
     "deadline_heading": "How long do I have to file a claim in {City}, {State}?",
     "deadline_text_template": "{state_deadline_summary} Because evidence disappears quickly, contact us as soon as possible.",
     "why_us_heading": "Why {City} families choose the RealLyfe Lawyer",
@@ -32,7 +32,7 @@
   },
   "state_page_template": {
     "h1": "{State} Birth Injury, Malpractice & Injury Lawyer",
-    "intro": "Attorney Larry F. Taylor, Jr. — the RealLyfe Lawyer, as seen on Cochran Law Firm, Texas — represents {State} families in birth injury, medical malpractice, mass torts, traumatic brain injury, and car and truck wreck cases. Larry is based in Texas and licensed across Texas, Oklahoma, New Mexico, and Arizona, and partners with trusted co-counsel and associates nationwide — so no matter where you are, real answers and real advocacy are within reach.",
+    "intro": "Attorney Larry F. Taylor, Jr. — the RealLyfe Lawyer — represents {State} families in birth injury, medical malpractice, mass torts, traumatic brain injury, and car and truck wreck cases. Larry is based in Texas and licensed across Texas, Oklahoma, New Mexico, and Arizona, and partners with trusted co-counsel and associates nationwide — so no matter where you are, real answers and real advocacy are within reach.",
     "stats": [{"value":"20+","label":"Years of trial experience"},{"value":"4+","label":"States served — TX, OK, NM, AZ + more"},{"value":"$0","label":"Fee unless we win or settle"},{"value":"24/7","label":"Free confidential case review"}],
     "cases_handled_heading": "{State} injury and malpractice cases we handle",
     "cases_handled_items": ["Birth injury (cerebral palsy, HIE, kernicterus, shoulder dystocia, placental abruption)","Medical malpractice (misdiagnosis, surgical errors)","Mass torts","Traumatic brain injury, car wrecks, truck wrecks, and wrongful death"],
@@ -55,11 +55,11 @@
       "deadline_summary": "Two years for most cases under Texas law — sometimes less, with special rules for children. In Texas, most injury and medical-malpractice claims must be filed within two years (Tex. Civ. Prac. & Rem. Code §16.003; §74.251), and medical-malpractice cases require a detailed expert report within 120 days (§74.351). Texas also caps non-economic damages in medical-malpractice cases at $250,000 per provider (§74.301); economic damages like medical bills and lost income are not capped.",
       "notes_extra": ["60 days' pre-suit notice generally required — §74.051; expert report required within 120 days of filing — §74.351."],
       "cities": [
-        {"id":204,"name":"Dallas","slug":"dallas"},
-        {"id":206,"name":"Houston","slug":"houston"},
-        {"id":208,"name":"Austin","slug":"austin"},
-        {"id":210,"name":"San Antonio","slug":"san-antonio"},
-        {"id":212,"name":"Fort Worth","slug":"fort-worth"}
+        {"id":204,"name":"Dallas","slug":"dallas","highways":"I-35E, I-30, I-635 (LBJ Freeway) and US-75 (Central Expressway) — including the High Five Interchange where I-635 meets US-75"},
+        {"id":206,"name":"Houston","slug":"houston","highways":"I-45, I-10 (Katy Freeway), US-59/I-69 and the Sam Houston Tollway (Beltway 8)"},
+        {"id":208,"name":"Austin","slug":"austin","highways":"I-35 through downtown, US-183 and MoPac (Loop 1)"},
+        {"id":210,"name":"San Antonio","slug":"san-antonio","highways":"I-10, I-35 and Loop 410"},
+        {"id":212,"name":"Fort Worth","slug":"fort-worth","highways":"I-35W, I-30, I-820 and the Mixmaster interchange where I-30 meets I-35W"}
       ]
     },
     {
@@ -70,8 +70,8 @@
       "deadline_summary": "Two years for most cases under Oklahoma law — sometimes less, with special rules for children. In Oklahoma, most injury and medical-malpractice claims must be filed within two years (Okla. Stat. tit. 12, §95). Oklahoma does not currently cap non-economic damages — the state's $350,000 cap was struck down as unconstitutional in Beason v. I.E. Miller Services (2019).",
       "notes_extra": [],
       "cities": [
-        {"id":214,"name":"Oklahoma City","slug":"oklahoma-city"},
-        {"id":216,"name":"Tulsa","slug":"tulsa"}
+        {"id":214,"name":"Oklahoma City","slug":"oklahoma-city","highways":"I-35, I-40, I-44 and I-235"},
+        {"id":216,"name":"Tulsa","slug":"tulsa","highways":"I-44, US-75 and I-244"}
       ]
     },
     {
@@ -82,8 +82,8 @@
       "deadline_summary": "Three years for most cases under New Mexico law — sometimes less, with special rules for children. In New Mexico, most injury claims must be filed within three years (NMSA §37-1-8); medical-malpractice cases fall under the Medical Malpractice Act (NMSA §41-5-13), which is largely occurrence-based with special tolling for young children. New Mexico's malpractice cap changes annually and differs for hospitals vs. independent providers, and generally does not limit medical-care benefits or punitive damages.",
       "notes_extra": [],
       "cities": [
-        {"id":218,"name":"Albuquerque","slug":"albuquerque"},
-        {"id":220,"name":"Las Cruces","slug":"las-cruces"}
+        {"id":218,"name":"Albuquerque","slug":"albuquerque","highways":"I-25 and I-40 — including the Big I interchange where they meet"},
+        {"id":220,"name":"Las Cruces","slug":"las-cruces","highways":"I-10 and I-25"}
       ]
     },
     {
@@ -94,8 +94,8 @@
       "deadline_summary": "Two years for most cases under Arizona law — sometimes less, with special rules for children. In Arizona, most injury and medical-malpractice claims must be filed within two years (Ariz. Rev. Stat. §12-542). Arizona is one of the few states whose constitution prohibits caps on injury damages (Ariz. Const. art. 2, §31) — a jury, not a legislature, decides the full value of an Arizona victim's harm.",
       "notes_extra": [],
       "cities": [
-        {"id":222,"name":"Phoenix","slug":"phoenix"},
-        {"id":224,"name":"Tucson","slug":"tucson"}
+        {"id":222,"name":"Phoenix","slug":"phoenix","highways":"I-10, I-17, Loop 101 and Loop 202 — including the Stack interchange where I-10 meets I-17"},
+        {"id":224,"name":"Tucson","slug":"tucson","highways":"I-10 and I-19"}
       ]
     }
   ]

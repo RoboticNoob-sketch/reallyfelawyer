@@ -6,7 +6,10 @@ import type { Metadata } from "next";
 import BlockRenderer, { CTAButton } from "@/components/BlockRenderer";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import PullQuote from "@/components/PullQuote";
+import JsonLd from "@/components/JsonLd";
 import { aboutSubpages, getAboutSubpage, metaDescription } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return aboutSubpages.map((p) => ({ slug: p.slug }));
@@ -20,7 +23,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = getAboutSubpage(slug);
   return page
-    ? { title: page.title, description: metaDescription(page.blocks) }
+    ? pageMetadata({
+        title: page.title,
+        description: metaDescription(page.blocks),
+        path: `/about/${slug}`,
+      })
     : { title: "Not found" };
 }
 
@@ -33,6 +40,16 @@ export default async function AboutSubpage({
   const page = getAboutSubpage(slug);
   if (!page) notFound();
 
+  const breadcrumbs = (
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+        { name: page.title, path: `/about/${slug}` },
+      ])}
+    />
+  );
+
   // The bio page's content starts with an image + eyebrow/h1/intro/credentials/CTA
   // group extracted from the original site's two-column hero (portrait left, bio
   // right) — matching that split here instead of letting the generic flow stack
@@ -42,6 +59,7 @@ export default async function AboutSubpage({
     if (portrait?.type === "image" && cta?.type === "button") {
       return (
         <div className="mx-auto max-w-content px-6 py-16">
+          {breadcrumbs}
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <RevealOnScroll>
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/30">
@@ -158,6 +176,7 @@ export default async function AboutSubpage({
       );
       return (
         <div className="mx-auto max-w-content px-6 py-16">
+          {breadcrumbs}
           <RevealOnScroll className="mx-auto max-w-2xl text-center">
             <BlockRenderer blocks={[eyebrow, heading, intro]} />
             <div className="mt-6 flex justify-center">
@@ -224,6 +243,7 @@ export default async function AboutSubpage({
 
   return (
     <div className="mx-auto max-w-content px-6 py-16">
+      {breadcrumbs}
       <BlockRenderer blocks={page.blocks} />
     </div>
   );

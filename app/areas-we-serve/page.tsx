@@ -3,18 +3,28 @@ import Link from "next/link";
 import { MapPin, Info } from "lucide-react";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import FaqAccordion from "@/components/FaqAccordion";
+import JsonLd from "@/components/JsonLd";
 import { areasWeServe } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: areasWeServe.hub_page.title,
   description: areasWeServe.hub_page.intro,
-};
+  path: "/areas-we-serve",
+});
 
 export default function AreasWeServePage() {
   const { hub_page, states } = areasWeServe;
 
   return (
     <div>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Areas We Serve", path: "/areas-we-serve" },
+        ])}
+      />
       <section className="border-b border-hairline bg-gradient-to-b from-surface to-canvas">
         <div className="mx-auto max-w-content px-6 py-16">
           <RevealOnScroll className="max-w-2xl">

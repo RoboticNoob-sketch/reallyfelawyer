@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Tell us what happened. Case reviews are free, confidential, and available 24/7 — hablamos español. No fee unless we win.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-content px-6 py-16">
+    <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
+      <div className="mx-auto max-w-content px-6 py-16">
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <p className="eyebrow">Free case review</p>
@@ -62,6 +73,7 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -17,8 +17,11 @@ export default function Header() {
               className="object-cover"
             />
           </span>
-          <span className="font-sans text-lg font-bold text-white">
-            RealLyfe<span className="text-primary"> Lawyer</span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-sans text-lg font-bold text-white">Larry F. Taylor, Jr.</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+              The RealLyfe Lawyer
+            </span>
           </span>
         </Link>
 

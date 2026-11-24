@@ -5,8 +5,11 @@ import { AlertTriangle, ClipboardList, Info, type LucideIcon } from "lucide-reac
 import BlockRenderer, { CTAButton } from "@/components/BlockRenderer";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import StatBar from "@/components/StatBar";
+import JsonLd from "@/components/JsonLd";
 import { PRACTICE_AREA_ICONS } from "@/components/PracticeAreaIcon";
 import { practiceAreaCategories, getPracticeAreaCategory, metaDescription } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 import { PRACTICE_AREA_HERO_IMAGES } from "@/lib/practiceAreaImages";
 import type { Block } from "@/lib/types";
 
@@ -22,7 +25,11 @@ export async function generateMetadata({
   const { category: categorySlug } = await params;
   const category = getPracticeAreaCategory(categorySlug);
   return category
-    ? { title: category.title, description: metaDescription(category.blocks) }
+    ? pageMetadata({
+        title: category.title,
+        description: metaDescription(category.blocks),
+        path: `/practice-areas/${categorySlug}`,
+      })
     : { title: "Not found" };
 }
 
@@ -170,6 +177,16 @@ export default async function PracticeAreaCategoryPage({
   const category = getPracticeAreaCategory(categorySlug);
   if (!category) notFound();
 
+  const breadcrumbs = (
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Practice Areas", path: "/practice-areas" },
+        { name: category.title, path: `/practice-areas/${categorySlug}` },
+      ])}
+    />
+  );
+
   const heroImage = PRACTICE_AREA_HERO_IMAGES[categorySlug];
   const Icon = PRACTICE_AREA_ICONS[category.title];
   const [h1, intro, ...rest] = category.blocks;
@@ -194,6 +211,7 @@ export default async function PracticeAreaCategoryPage({
   if (heroImage && h1?.type === "heading" && intro?.type === "text" && primaryButton) {
     return (
       <div>
+        {breadcrumbs}
         <section className="relative overflow-hidden border-b border-hairline">
           <div className="absolute inset-0">
             <Image
@@ -237,6 +255,7 @@ export default async function PracticeAreaCategoryPage({
 
   return (
     <div className="mx-auto max-w-content px-6 py-16">
+      {breadcrumbs}
       <BlockRenderer blocks={category.blocks} />
     </div>
   );
