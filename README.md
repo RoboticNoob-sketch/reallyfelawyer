@@ -92,3 +92,22 @@ like this one.
   launch.
 - `sitemap.xml` / `robots.txt` — not generated yet; Next.js supports this natively via
   `app/sitemap.ts` / `app/robots.ts`.
+
+## Content pipeline (10-28 feedback build)
+
+Page content is generated from the approved content workbook, not edited by hand:
+
+```bash
+python3 scripts/build_site_content.py content/source/RLL-Website-Content-and-Framework.xlsx
+```
+
+This writes `content/site.json` (60 pages: copy, SEO fields, FAQs, related links) and `content/redirects.json`
+(old URL -> new URL, wired into `next.config.js`). Re-run it after the workbook changes.
+
+Rules applied by the script (from the workbook's Dev Notes tab): `[BLANK]` copy renders nothing; reviewer tags
+(`[VERIFY]`, `[CONFIRM]`, `[HOLD]`, notes) are stripped; copy tied to still-open high-risk facts (settlement totals,
+awards, unverified media items) is withheld; reviewer bylines stay hidden until real sign-off exists. The list of
+withheld verify IDs is `HIDE_REFS` at the top of the script.
+
+Staging stays out of search: any `*.vercel.app` host is noindex (see `lib/seo.ts`). Set `NEXT_PUBLIC_SITE_URL` to the
+production domain (larryftaylorjr.com) to switch indexing on. Photos live in `public/images/larry/`.

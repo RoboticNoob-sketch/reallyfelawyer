@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Clock, UserRound, X } from "lucide-react";
+import Image from "next/image";
+import { Clock, X } from "lucide-react";
 import { siteConfig } from "@/lib/content";
 
 const DISMISS_KEY = "case-review-popup-dismissed";
@@ -64,14 +65,14 @@ export default function CaseReviewPopup() {
         <div className="flex-1 bg-surface p-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-xs font-bold text-muted">
             <Clock className="h-3.5 w-3.5 text-gold" strokeWidth={2} />
-            Available 24/7 · Free, confidential case review
+            Free, confidential case review
           </span>
           <h2 id="case-review-popup-heading" className="mt-4 text-2xl font-bold text-white">
             Start Your <span className="text-gold">Free Case Review</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-body">
-            No fee unless we win — birth injury, malpractice &amp; accident claims across TX, OK,
-            NM &amp; AZ.
+            No upfront fee. Tell us what happened and Larry&rsquo;s office will review it and
+            contact you.
           </p>
           <a
             href="/contact"
@@ -88,12 +89,18 @@ export default function CaseReviewPopup() {
         </div>
 
         <div className="flex shrink-0 flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,#3A1640,#8B3E96)] px-8 py-8 text-center sm:w-[220px]">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-gold/50 bg-white/10 text-gold">
-            <UserRound className="h-9 w-9" strokeWidth={1.5} />
+          <span className="relative block h-24 w-24 overflow-hidden rounded-full border-2 border-gold/60">
+            <Image
+              src="/images/larry/larry-portrait-2.jpg"
+              alt="Larry F. Taylor, Jr."
+              fill
+              sizes="96px"
+              className="object-cover object-top"
+            />
           </span>
           <div>
             <p className="text-sm font-bold text-white">Larry F. Taylor, Jr.</p>
-            <p className="mt-1 text-xs text-white/70">Trial Attorney — Birth Injury &amp; Malpractice</p>
+            <p className="mt-1 text-xs text-white/70">Trial attorney for everyday people</p>
           </div>
         </div>
       </div>

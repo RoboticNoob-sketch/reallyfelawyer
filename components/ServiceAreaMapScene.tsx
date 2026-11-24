@@ -24,13 +24,9 @@ interface StatePoint {
 
 // Rough geographic centers — close enough for a small ambient map label,
 // not a precision pin.
-const STATE_POINTS: StatePoint[] = [
-  { name: "Texas", lat: 31.0, lng: -99.3 },
-  { name: "Oklahoma", lat: 35.5, lng: -97.5 },
-  { name: "New Mexico", lat: 34.5, lng: -106.1 },
-  { name: "Arizona", lat: 34.2, lng: -111.6 },
-];
-const SERVICE_STATE_NAMES = new Set(STATE_POINTS.map((p) => p.name));
+// National practice: no individual states are marked (client direction, 10-28 call).
+const STATE_POINTS: StatePoint[] = [];
+const SERVICE_STATE_NAMES = new Set<string>();
 
 interface CityPoint {
   name: string;
@@ -39,19 +35,7 @@ interface CityPoint {
   url: string;
 }
 
-const CITY_POINTS: CityPoint[] = [
-  { name: "Dallas", lat: 32.7767, lng: -96.797, url: "/areas-we-serve/texas/dallas" },
-  { name: "Houston", lat: 29.7604, lng: -95.3698, url: "/areas-we-serve/texas/houston" },
-  { name: "Austin", lat: 30.2672, lng: -97.7431, url: "/areas-we-serve/texas/austin" },
-  { name: "San Antonio", lat: 29.4241, lng: -98.4936, url: "/areas-we-serve/texas/san-antonio" },
-  { name: "Fort Worth", lat: 32.7555, lng: -97.3308, url: "/areas-we-serve/texas/fort-worth" },
-  { name: "Oklahoma City", lat: 35.4676, lng: -97.5164, url: "/areas-we-serve/oklahoma/oklahoma-city" },
-  { name: "Tulsa", lat: 36.154, lng: -95.9928, url: "/areas-we-serve/oklahoma/tulsa" },
-  { name: "Albuquerque", lat: 35.0844, lng: -106.6504, url: "/areas-we-serve/new-mexico/albuquerque" },
-  { name: "Las Cruces", lat: 32.3199, lng: -106.7637, url: "/areas-we-serve/new-mexico/las-cruces" },
-  { name: "Phoenix", lat: 33.4484, lng: -112.074, url: "/areas-we-serve/arizona/phoenix" },
-  { name: "Tucson", lat: 32.2226, lng: -110.9747, url: "/areas-we-serve/arizona/tucson" },
-];
+const CITY_POINTS: CityPoint[] = [];
 
 // AlbersUSA has no correct inset for Puerto Rico (only the lower 48, AK and
 // HI), so it renders as a stray sliver — drop it before projecting.
@@ -115,7 +99,8 @@ function polygonToShape(rings: Position[][], project: ProjectFn): THREE.Shape | 
 function buildStateShapes(states: StateFeature[], project: ProjectFn): StateShapeGroup[] {
   return states
     .map((f) => {
-      const isService = SERVICE_STATE_NAMES.has(f.properties.name);
+      // Every state is shown the same way: national reach, no states singled out.
+      const isService = true;
       const polygons: Position[][][] =
         f.geometry.type === "Polygon"
           ? [f.geometry.coordinates as Position[][]]

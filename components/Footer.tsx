@@ -13,19 +13,23 @@ export default function Footer() {
               <span className="relative h-36 w-36 overflow-hidden rounded-full border border-gold/30 bg-canvas">
                 <Image
                   src="/brand/RealLyfeLawyer_HeadLogo_Bk-2.webp"
-                  alt="RealLyfe Lawyer"
+                  alt="Larry F. Taylor, Jr., the RealLyfe Lawyer"
                   fill
                   sizes="144px"
                   className="object-contain"
                 />
               </span>
-              <span className="text-lg font-bold text-white">
-                RealLyfe<span className="text-primary"> Lawyer</span>
+              <span className="flex flex-col">
+                <span className="text-lg font-bold text-white">Larry F. Taylor, Jr.</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+                  The RealLyfe Lawyer
+                </span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted">
-              Birth injury, medical malpractice, mass torts &amp; accident attorney.
-              Licensed in TX, OK, NM &amp; AZ.
+              Trial attorney for everyday people. A national practice in mass tort,
+              personal injury, medical malpractice, employment, civil rights and criminal
+              defense.
             </p>
             <div className="mt-4 space-y-1 text-sm text-body">
               <p>
@@ -72,7 +76,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-hairline bg-surface p-6 sm:flex-row sm:items-center">
           <p className="text-sm font-bold text-white">
-            Free, confidential case review. No fee unless we win.
+            Free, confidential case review. No upfront fee.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

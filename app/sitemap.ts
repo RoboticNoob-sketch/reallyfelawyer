@@ -1,63 +1,13 @@
 import type { MetadataRoute } from "next";
-import {
-  practiceAreaCategories,
-  aboutSubpages,
-  resourceSubpages,
-  areasWeServe,
-} from "@/lib/content";
+import { sitePages } from "@/lib/site";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE_URL = "https://reallyfelawyer.online";
-
+// Every indexable page from the content workbook, plus Home and the legal pages.
+// Pages marked "noindex until content is approved" stay out of the sitemap.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
-    "",
-    "/about",
-    "/practice-areas",
-    "/areas-we-serve",
-    "/resources",
-    "/blog",
-    "/contact",
-    "/privacy-policy",
-    "/disclaimer",
-    "/terms-of-use",
-    "/accessibility",
-    "/sitemap",
-  ].map((path) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
-  }));
-
-  const aboutRoutes = aboutSubpages.map((p) => ({
-    url: `${BASE_URL}/about/${p.slug}`,
-    lastModified: new Date(),
-  }));
-
-  const practiceAreaRoutes = practiceAreaCategories.flatMap((category) => [
-    { url: `${BASE_URL}/practice-areas/${category.slug}`, lastModified: new Date() },
-    ...category.children.map((child) => ({
-      url: `${BASE_URL}/practice-areas/${category.slug}/${child.slug}`,
-      lastModified: new Date(),
-    })),
-  ]);
-
-  const areasRoutes = areasWeServe.states.flatMap((state) => [
-    { url: `${BASE_URL}/areas-we-serve/${state.slug}`, lastModified: new Date() },
-    ...state.cities.map((city) => ({
-      url: `${BASE_URL}/areas-we-serve/${state.slug}/${city.slug}`,
-      lastModified: new Date(),
-    })),
-  ]);
-
-  const resourceRoutes = resourceSubpages.map((p) => ({
-    url: `${BASE_URL}/resources/${p.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [
-    ...staticRoutes,
-    ...aboutRoutes,
-    ...practiceAreaRoutes,
-    ...areasRoutes,
-    ...resourceRoutes,
-  ];
+  const now = new Date();
+  const pages = sitePages
+    .filter((p) => !p.noindex)
+    .map((p) => ({ url: `${SITE_URL}${p.path === "/" ? "" : p.path}`, lastModified: now }));
+  return pages;
 }

@@ -1,0 +1,217 @@
+[
+ {
+  "source": "/practice-areas/birth-injury",
+  "destination": "/practice-areas/medical-malpractice/birth-injuries",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/birth-injury/cerebral-palsy",
+  "destination": "/practice-areas/medical-malpractice/birth-injuries/cerebral-palsy",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/birth-injury/hie",
+  "destination": "/practice-areas/medical-malpractice/birth-injuries/hie",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/birth-injury/kernicterus",
+  "destination": "/practice-areas/medical-malpractice/birth-injuries/kernicterus",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/birth-injury/shoulder-dystocia",
+  "destination": "/practice-areas/medical-malpractice/birth-injuries/shoulder-dystocia",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/birth-injury/placental-abruption",
+  "destination": "/practice-areas/medical-malpractice/birth-injuries/placental-abruption",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/mass-torts",
+  "destination": "/practice-areas/class-action-mass-torts",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/mass-torts/dangerous-drugs",
+  "destination": "/practice-areas/class-action-mass-torts/oxbryta-lawsuits",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/mass-torts/medical-devices",
+  "destination": "/practice-areas/class-action-mass-torts/defective-medical-devices",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/mass-torts/toxic-exposure",
+  "destination": "/practice-areas/class-action-mass-torts",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/traumatic-brain-injury",
+  "destination": "/practice-areas/personal-injury/brain-injuries",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/car-accidents",
+  "destination": "/practice-areas/personal-injury/car-accidents",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/truck-accidents",
+  "destination": "/practice-areas/personal-injury/truck-accidents",
+  "permanent": true
+ },
+ {
+  "source": "/practice-areas/wrongful-death",
+  "destination": "/practice-areas/personal-injury/wrongful-death",
+  "permanent": true
+ },
+ {
+  "source": "/about/larry-f-taylor",
+  "destination": "/about",
+  "permanent": true
+ },
+ {
+  "source": "/about/results",
+  "destination": "/about#results",
+  "permanent": true
+ },
+ {
+  "source": "/about/awards",
+  "destination": "/about#awards",
+  "permanent": true
+ },
+ {
+  "source": "/about/media",
+  "destination": "/media",
+  "permanent": true
+ },
+ {
+  "source": "/about/community",
+  "destination": "/about#community",
+  "permanent": true
+ },
+ {
+  "source": "/about/our-process",
+  "destination": "/#how-it-works",
+  "permanent": true
+ },
+ {
+  "source": "/about/reviews",
+  "destination": "/about",
+  "permanent": true
+ },
+ {
+  "source": "/about/editorial-policy",
+  "destination": "/about",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/texas",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/texas/dallas",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/texas/houston",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/texas/austin",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/texas/san-antonio",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/texas/fort-worth",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/oklahoma",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/oklahoma/oklahoma-city",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/oklahoma/tulsa",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/new-mexico",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/new-mexico/albuquerque",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/new-mexico/las-cruces",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/arizona",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/arizona/phoenix",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/areas-we-serve/arizona/tucson",
+  "destination": "/practice-areas#locations",
+  "permanent": true
+ },
+ {
+  "source": "/resources (old Media & Resources hub)",
+  "destination": "/media",
+  "permanent": false
+ },
+ {
+  "source": "/resources/whitepapers",
+  "destination": "/media/white-papers",
+  "permanent": true
+ },
+ {
+  "source": "/resources/podcast",
+  "destination": "/media/podcast",
+  "permanent": true
+ },
+ {
+  "source": "/resources/faqs",
+  "destination": "/resources",
+  "permanent": true
+ },
+ {
+  "source": "/resources/glossary",
+  "destination": "/resources",
+  "permanent": true
+ }
+]
