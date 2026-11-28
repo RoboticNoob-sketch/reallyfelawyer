@@ -41,6 +41,8 @@ const PAGE_IMAGES: Record<string, { src: string; alt: string }> = {
   "PI-BI": { src: "/practice-areas/traumatic-brain-injury.jpg", alt: "Brain scan imaging" },
 };
 
+const LEGAL_SEO_TITLES: Record<string, string> = { accessibility: "Accessibility Statement", sitemap: "Site Map (HTML)" };
+
 export function generateStaticParams() {
   return [
     ...routedPages.map((p) => ({ slug: p.path.replace(/^\//, "").split("/") })),
@@ -61,7 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   const legal = slug.length === 1 ? getTopLevelPage(slug[0]) : undefined;
   if (legal && LEGAL_SLUGS.includes(slug[0])) {
-    return pageMetadata({ title: `${legal.title} | ${siteConfig.site_title}`, description: metaDescription(legal.blocks), path });
+    return pageMetadata({ title: `${LEGAL_SEO_TITLES[slug[0]] ?? legal.title} | ${siteConfig.site_title}`, description: metaDescription(legal.blocks), path });
   }
   return { title: "Not found" };
 }
