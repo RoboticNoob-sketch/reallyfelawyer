@@ -17,6 +17,17 @@ import { routedPages, getPageByPath, getPageById, breadcrumbsFor, sitePages, typ
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webPageSchema, serviceSchema, faqSchema } from "@/lib/schema";
 
+// Rotate Larry's photo in the sidebar by practice group so the pages do not all show the same picture.
+const ASIDE_IMAGE_BY_GROUP: Record<string, string> = {
+  MT: "/images/larry/larry-side.jpg",
+  PI: "/images/larry/larry-portrait-2.jpg",
+  MM: "/images/larry/larry-three-quarter.jpg",
+  BI: "/images/larry/larry-three-quarter.jpg",
+  EMP: "/images/larry/larry-buttoning.jpg",
+  CR: "/images/larry/larry-standing.jpg",
+  CD: "/images/larry/larry-hero.jpg",
+};
+
 const LEGAL_SLUGS = ["privacy-policy", "disclaimer", "terms-of-use", "accessibility", "sitemap"];
 
 // Banner photos (existing practice-area imagery) for the pages that have one.
@@ -182,8 +193,8 @@ function ContentPage({ page }: { page: SitePage }) {
               <div className="mx-auto w-full max-w-sm">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-gold/40">
                   <Image
-                    src="/images/larry/larry-portrait.jpg"
-                    alt="Portrait of Larry F. Taylor, Jr. in a burgundy three-piece suit and bow tie"
+                    src="/images/larry/larry-three-quarter.jpg"
+                    alt="Portrait of Larry F. Taylor, Jr. in a burgundy three-piece suit and bow tie, turned slightly to the camera"
                     fill
                     priority
                     sizes="(min-width: 1024px) 380px, 90vw"
@@ -293,7 +304,7 @@ function ContentPage({ page }: { page: SitePage }) {
         </div>
 
         <div className={isContact ? "hidden" : "hidden lg:block"}>
-          <LarryAside image={isAbout ? "/images/larry/larry-standing.jpg" : undefined} />
+          <LarryAside image={isAbout ? "/images/larry/larry-standing.jpg" : ASIDE_IMAGE_BY_GROUP[trail[2]?.path ? (getPageByPath(trail[2].path)?.id ?? "") : ""]} />
         </div>
       </div>
     </>
