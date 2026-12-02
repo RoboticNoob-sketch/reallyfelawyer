@@ -131,7 +131,7 @@ function ContentPage({ page }: { page: SitePage }) {
 
   // Media: the approved press photos sit above the listings.
   if (page.id === "MEDIA") {
-    inserts[0] = (
+    inserts[1] = (
       <RevealOnScroll className="my-4">
         <NewsStrip heading="Larry F. Taylor, Jr. in the news" />
       </RevealOnScroll>
