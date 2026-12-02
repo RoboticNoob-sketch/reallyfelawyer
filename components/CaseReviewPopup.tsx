@@ -91,7 +91,7 @@ export default function CaseReviewPopup() {
         <div className="flex shrink-0 flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,#3A1640,#8B3E96)] px-8 py-8 text-center sm:w-[220px]">
           <span className="relative block h-24 w-24 overflow-hidden rounded-full border-2 border-gold/60">
             <Image
-              src="/images/larry/larry-portrait-2.jpg"
+              src="/images/larry/larry-headshot.jpg"
               alt="Larry F. Taylor, Jr."
               fill
               sizes="96px"

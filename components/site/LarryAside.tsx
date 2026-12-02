@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { siteConfig } from "@/lib/content";
 
-export default function LarryAside({ image = "/images/larry/larry-portrait-2.jpg" }: { image?: string }) {
+export default function LarryAside({ image = "/images/larry/larry-face.jpg" }: { image?: string }) {
   return (
     <aside className="sticky top-24 overflow-hidden rounded-2xl border border-gold/40 bg-surface">
       <div className="relative aspect-[4/5] w-full">

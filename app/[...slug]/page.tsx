@@ -7,6 +7,7 @@ import BlockRenderer, { CTAButton } from "@/components/BlockRenderer";
 import FaqAccordion from "@/components/FaqAccordion";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
+import NewsStrip from "@/components/site/NewsStrip";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
@@ -19,13 +20,13 @@ import { breadcrumbSchema, webPageSchema, serviceSchema, faqSchema } from "@/lib
 
 // Rotate Larry's photo in the sidebar by practice group so the pages do not all show the same picture.
 const ASIDE_IMAGE_BY_GROUP: Record<string, string> = {
-  MT: "/images/larry/larry-side.jpg",
-  PI: "/images/larry/larry-portrait-2.jpg",
-  MM: "/images/larry/larry-three-quarter.jpg",
-  BI: "/images/larry/larry-three-quarter.jpg",
-  EMP: "/images/larry/larry-buttoning.jpg",
-  CR: "/images/larry/larry-standing.jpg",
-  CD: "/images/larry/larry-hero.jpg",
+  MT: "/images/larry/larry-face.jpg",
+  PI: "/images/larry/larry-waist.jpg",
+  MM: "/images/larry/larry-headshot.jpg",
+  BI: "/images/larry/larry-headshot.jpg",
+  EMP: "/images/larry/larry-face.jpg",
+  CR: "/images/larry/larry-waist.jpg",
+  CD: "/images/larry/larry-face.jpg",
 };
 
 const LEGAL_SLUGS = ["privacy-policy", "disclaimer", "terms-of-use", "accessibility", "sitemap"];
@@ -126,26 +127,15 @@ function ContentPage({ page }: { page: SitePage }) {
   const heroImage = PAGE_IMAGES[page.id];
   const group = trail.length > 3 ? trail[2].name : trail.length > 2 ? trail[1].name : undefined;
 
-  // About: drop the casual photo into the story, after the first "Where He Comes From" section.
   const inserts: Record<number, React.ReactNode> = {};
-  if (isAbout) {
-    const at = page.blocks.findIndex((b) => b.type === "h2" && b.text.startsWith("Where He Comes From"));
-    if (at >= 0) {
-      inserts[at + 2] = (
-        <RevealOnScroll className="my-4">
-          <figure className="mx-auto max-w-lg overflow-hidden rounded-2xl border border-gold/40">
-            <Image
-              src="/images/larry/larry-casual.jpg"
-              alt="Larry F. Taylor, Jr. in a gray suit and bow tie, arms crossed, in front of a brick archway"
-              width={1312}
-              height={1312}
-              sizes="(min-width: 1024px) 720px, 100vw"
-              className="h-auto w-full object-cover"
-            />
-          </figure>
-        </RevealOnScroll>
-      );
-    }
+
+  // Media: the approved press photos sit above the listings.
+  if (page.id === "MEDIA") {
+    inserts[0] = (
+      <RevealOnScroll className="my-4">
+        <NewsStrip heading="Larry F. Taylor, Jr. in the news" />
+      </RevealOnScroll>
+    );
   }
 
   return (
@@ -195,8 +185,8 @@ function ContentPage({ page }: { page: SitePage }) {
               <div className="mx-auto w-full max-w-sm">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-gold/40">
                   <Image
-                    src="/images/larry/larry-three-quarter.jpg"
-                    alt="Portrait of Larry F. Taylor, Jr. in a burgundy three-piece suit and bow tie, turned slightly to the camera"
+                    src="/images/larry/larry-waist.jpg"
+                    alt="Portrait of Larry F. Taylor, Jr. in a navy pinstripe three-piece suit and red and blue bow tie"
                     fill
                     priority
                     sizes="(min-width: 1024px) 380px, 90vw"
@@ -209,8 +199,8 @@ function ContentPage({ page }: { page: SitePage }) {
               <div className="mx-auto w-full max-w-sm">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-gold/40">
                   <Image
-                    src="/images/larry/larry-contact.jpg"
-                    alt="Larry F. Taylor, Jr. standing with his hands behind his back, ready to listen"
+                    src="/images/larry/larry-headshot.jpg"
+                    alt="Larry F. Taylor, Jr. smiling, ready to listen to your case"
                     fill
                     priority
                     sizes="(min-width: 1024px) 380px, 90vw"
@@ -306,7 +296,7 @@ function ContentPage({ page }: { page: SitePage }) {
         </div>
 
         <div className={isContact ? "hidden" : "hidden lg:block"}>
-          <LarryAside image={isAbout ? "/images/larry/larry-standing.jpg" : ASIDE_IMAGE_BY_GROUP[trail[2]?.path ? (getPageByPath(trail[2].path)?.id ?? "") : ""]} />
+          <LarryAside image={isAbout ? "/images/larry/larry-face.jpg" : ASIDE_IMAGE_BY_GROUP[trail[2]?.path ? (getPageByPath(trail[2].path)?.id ?? "") : ""]} />
         </div>
       </div>
     </>

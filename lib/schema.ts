@@ -64,7 +64,7 @@ export function personSchema() {
     description:
       "Trial attorney with a national practice representing everyday people in mass tort, personal injury, medical malpractice, employment, civil rights and criminal defense cases.",
     url: `${SITE_URL}/about`,
-    image: `${SITE_URL}/images/larry/larry-portrait.jpg`,
+    image: `${SITE_URL}/images/larry/larry-headshot.jpg`,
     worksFor: { "@id": `${SITE_URL}/#organization` },
     sameAs: Object.values(siteConfig.social),
   };

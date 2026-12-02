@@ -6,6 +6,7 @@ import { CTAButton } from "@/components/BlockRenderer";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import PullQuote from "@/components/PullQuote";
+import NewsStrip from "@/components/site/NewsStrip";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 import { siteConfig, normalizeHref } from "@/lib/content";
@@ -42,8 +43,8 @@ export default function HomePage() {
             <div className="animate-fade-up mx-auto w-full max-w-sm [animation-delay:150ms] lg:max-w-md">
               <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-gold/40 shadow-[0_0_60px_rgba(212,175,55,0.15)]">
                 <Image
-                  src="/images/larry/larry-hero.jpg"
-                  alt="Larry F. Taylor, Jr., trial attorney, in a burgundy three-piece suit and bow tie"
+                  src="/images/larry/larry-full.jpg"
+                  alt="Larry F. Taylor, Jr., trial attorney, in a navy pinstripe three-piece suit with a red and blue bow tie"
                   fill
                   priority
                   sizes="(min-width: 1024px) 440px, 90vw"
@@ -84,8 +85,8 @@ export default function HomePage() {
             <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gold/15 blur-2xl" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/40">
               <Image
-                src="/images/larry/larry-portrait.jpg"
-                alt="Larry F. Taylor, Jr. in a burgundy suit with a patterned bow tie"
+                src="/images/larry/larry-headshot.jpg"
+                alt="Larry F. Taylor, Jr. smiling in a navy pinstripe suit and red and blue bow tie"
                 fill
                 sizes="(min-width: 1024px) 420px, 90vw"
                 className="object-cover object-top"
@@ -101,6 +102,16 @@ export default function HomePage() {
               </Link>
             </div>
           </RevealOnScroll>
+        </section>
+
+        {/* In the media */}
+        <section>
+          <NewsStrip heading="Larry F. Taylor, Jr. in the media" intro="A preview of where Larry has appeared. Everything is listed on the Media page." />
+          <div className="mt-6">
+            <Link href="/media" className="font-semibold text-gold hover:underline">
+              See all media →
+            </Link>
+          </div>
         </section>
 
         {/* Practice areas */}
@@ -179,11 +190,11 @@ export default function HomePage() {
             </div>
             <div className="relative h-72 sm:h-96 lg:h-full lg:min-h-[420px]">
               <Image
-                src="/images/larry/larry-profile-bw.jpg"
-                alt="Black-and-white profile portrait of Larry F. Taylor, Jr. in a textured suit"
+                src="/images/larry/larry-waist.jpg"
+                alt="Larry F. Taylor, Jr. in a navy pinstripe three-piece suit with a pocket square"
                 fill
                 sizes="(min-width: 1024px) 400px, 100vw"
-                className="object-contain object-bottom mix-blend-multiply"
+                className="object-cover object-top"
               />
             </div>
           </div>
@@ -211,10 +222,10 @@ export default function HomePage() {
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-2xl border border-gold/30 lg:block">
               <Image
                 src="/images/larry/larry-landscape.jpg"
-                alt="Larry F. Taylor, Jr. adjusting his jacket, looking straight at the camera"
+                alt="Larry F. Taylor, Jr. smiling, wearing glasses and a red and blue bow tie"
                 fill
                 sizes="520px"
-                className="object-cover object-[60%_20%]"
+                className="object-cover object-top"
               />
             </div>
           </div>
